@@ -1,0 +1,36 @@
+<Window x:Class="NovenyManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NovenyManager" xmlns:view="clr-namespace:NovenyManager.View"
+        mc:Ignorable="d" xmlns:viewmodel="clr-namespace:NovenyManager.ViewModel" d:DataContext="{d:DesignInstance Type=viewmodel:NovenyViewModel}"
+        Title="Növény Nyilvántartó" Height="600" Width="950">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding Novenyekk}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <view:NovenyDisplay/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <StackPanel Margin="10,30,0,0" Grid.Column="1">
+            <Label Content="Új növény hozzáadása"/>
+            <Label Content="Név:"/>
+            <TextBox Text="{Binding UjNev}"/>
+            <Label Content="Faj:"/>
+            <TextBox Text="{Binding UjFaj }"/>
+            <Label Content="Locsolási Idő (nap):"/>
+            <TextBox Text="{Binding UjLocsolasiIdoKoz}"/>
+            <Button Command="{Binding NovenyHozzaadCommand}" Content="Hozzáadás"/>
+        </StackPanel>
+    </Grid>
+</Window>
